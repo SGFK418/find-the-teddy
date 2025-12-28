@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Find the Teddy Bear</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #eef6ff;
+    text-align: center;
+  }
+
+  #scene {
+  position: relative;
+  width: 700px;
+  margin: 0 auto;   /* center horizontally */
+  padding: 0;       /* remove any padding */
+}
+
+
+  #scene img.background {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .object {
+    position: absolute;
+    cursor: pointer;
+    animation: wiggle 1.5s infinite;
+  }
+
+  @keyframes wiggle {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    75% { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  #box { top: 280px; left: 80px; width: 120px; }
+  #pillow { top: 230px; left: 300px; width: 170px; }
+  #toybox { top: 150px; left: 465px; width: 250px; }
+
+  #teddy {
+    position: absolute;
+    top: 70px;
+    left: 430px;
+    width: 400px;
+    display: none;
+  }
+#reward {
+  position: absolute;
+  top: 30px;               /* top 1/3 of the scene; adjust as needed */
+  left: 50%;               /* center horizontally */
+  transform: translateX(-50%);
+  z-index: 25;             /* above everything else */
+  display: none;
+}
+
+#reward img {
+  width: 150px;            /* smaller so it fits higher */
+  height: auto;
+}
+@keyframes pop {
+  0% { transform: scale(0.5) translateX(-50%); opacity: 0; }
+  100% { transform: scale(1) translateX(-50%); opacity: 1; }
+}
+
+  </style>
+</head>
+<body>
+
+<h1>Can you find the teddy bear?</h1>
+
+<audio id="voice" autoplay>
+  <source src="assets/find-teddy.mp3" type="audio/mpeg">
+</audio>
+
+<div id="scene">
+  <img src="assets/bedroom.jpg" class="background">
+
+  <img src="assets/box.png" id="box" class="object" onclick="wrongChoice()">
+  <img src="assets/pillow.png" id="pillow" class="object" onclick="wrongChoice()">
+  <img src="assets/toychest.png" id="toybox" class="object" onclick="findTeddy()">
+
+  <img src="assets/teddy.png" id="teddy">
+  <div id="reward">
+  <img src="assets/goodjob.gif" width="300">
+  </div>
+
+</div>
+
+
+<script>
+  function wrongChoice() {
+    alert("Try another one!");
+  }
+
+  function findTeddy() {
+    document.getElementById("teddy").style.display = "block";
+    document.getElementById("reward").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
+
